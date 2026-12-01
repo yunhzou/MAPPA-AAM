@@ -67,7 +67,7 @@ def test_direct_anchors_keep_a_bond_at_the_exact_threshold(backend):
 @pytest.mark.smoke
 def test_native_conditional_metal_rule_is_used(backend):
     r = endpoint(('Co', 'C', 'O'), [(0, 1, 1.), (1, 2, 1.)])
-    p = endpoint(('Co', 'C', 'O'), [(0, 1, 1.4), (1, 2, 1.4)])
+    p = endpoint(('Co', 'C', 'O'), [(0, 1, 1.6), (1, 2, 1.6)])
     decoded = refine_mapping(saved(r, p, dict(enumerate(range(3)))))
     assert decoded.complete and decoded.observed_minimum == 1
     owners = dict(decoded.conversion.branches[0].islands)
@@ -286,7 +286,7 @@ def test_both_tolerances_must_match_to_reuse(backend, threshold, fractional_bond
     assert result.rematches
 
 
-@pytest.mark.parametrize('elements,limit', [('CO', .5), (('Co', 'O'), .3)])
+@pytest.mark.parametrize('elements,limit', [('CO', .75), (('Co', 'O'), .5)])
 @pytest.mark.parametrize('offset', [-1, 0, 1])
 def test_inclusive_conversion_boundary(backend, elements, limit, offset):
     # Exactly representable difference at equality; adjacent floats stay distinct.

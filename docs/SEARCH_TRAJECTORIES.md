@@ -55,7 +55,7 @@ Optional manifest fields:
 | `engine_commit` | Human-supplied reference revision; runtime source hashes are recorded separately |
 | `key_atoms` | Reactant atom indices labeled by default |
 | `watch_targets` | Product atom indices whose occupancy is shown below the structures |
-| `event_tolerance` | Bond-order event display threshold, default 0.5 |
+| `event_tolerance` | Ordinary bond-order event display threshold, default 0.75 |
 | `geometry_cache` | Optional display-conformer cache, relative to the manifest |
 | `selections[].terminals` | Specific terminals; defaults to all terminals in that context |
 | `selections[].label` | Run button label |

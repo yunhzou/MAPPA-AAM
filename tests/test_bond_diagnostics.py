@@ -8,7 +8,7 @@ def fixture(mapping=(2,0,1)):
     xyz=np.array([[0.,0,0],[1.,0,0],[3.,0,0]])
     w=np.zeros((3,3));w[0,1]=w[1,0]=1
     r=MolecularEndpoint(('C',)*3,xyz,w)
-    tw=w.copy();tw[0,2]=tw[2,0]=.8;tw[0,1]=tw[1,0]=.3
+    tw=w.copy();tw[0,2]=tw[2,0]=.8;tw[0,1]=tw[1,0]=.2
     order=np.argsort(mapping)
     t=MolecularEndpoint(('C',)*3,xyz[order],tw[np.ix_(order,order)])
     reaction=NS(problem=NS(reactant=r,product=r),config=AAMSearchConfig())

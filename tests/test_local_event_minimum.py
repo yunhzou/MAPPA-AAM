@@ -46,7 +46,7 @@ def endpoints_for(counts, atom):
 
 
 def literal_count(endpoints, mapping, atoms):
-    return sum(abs(endpoints.reactant.wbo[a, b] - endpoints.product.wbo[mapping[a], mapping[b]]) > .5
+    return sum(abs(endpoints.reactant.wbo[a, b] - endpoints.product.wbo[mapping[a], mapping[b]]) > .75
                for i, a in enumerate(atoms) for b in atoms[i + 1:])
 
 
@@ -255,7 +255,7 @@ def test_counted_pair_bags_preserve_all_weights_and_assignment_bound(seed):
         cost = 0
         for (labels, incident), left in bags[0].items():
             a, b = (elements.index(label) for label in labels)
-            limit = bond_event_threshold(elements, a, b, default_threshold=.5, fractional_bond_threshold=.3)
+            limit = bond_event_threshold(elements, a, b, default_threshold=.75, fractional_bond_threshold=.5)
             matrix = np.abs(np.subtract.outer(left, bags[1][labels, incident])) > limit
             rows, columns = linear_sum_assignment(matrix)
             cost += matrix[rows, columns].sum()
@@ -323,7 +323,7 @@ def test_placement_certificate_uses_event_weights_instead_of_matching_weights():
     matching = problem(weights(3, [(0, 1, 1.), (0, 2, 1.), (1, 2, 1.)]),
                        weights(3, [(0, 1, 1.), (0, 2, 1.), (1, 2, 1.)]))
     fragment = saved_fragment(matching, source_atoms=(0, 1), anchors=((0, 0), (1, 1)))
-    events = problem(weights(3, [(0, 1, 1.)]), weights(3, [(0, 1, .4), (0, 2, 1.)]))
+    events = problem(weights(3, [(0, 1, 1.)]), weights(3, [(0, 1, .2), (0, 2, 1.)]))
     placement = ('group', ((0, 2, 1),))
     local, response = prepare(events, (('relation', fragment), placement), dict(fragment.witness))
     # The matching graph permits the placement; original event weights do not
@@ -363,7 +363,7 @@ def test_placement_with_unequal_bond_orders_and_equal_verdicts_reuses_prepared_c
 def test_weight_bag_certificate_respects_metal_and_ordinary_thresholds(monkeypatch):
     elements = ('Fe', 'C', 'C')
     endpoints = AAMProblem(endpoint(elements, [(0, 1, 1.), (0, 2, 1.), (1, 2, .4)]),
-                           endpoint(elements, [(0, 1, 1.), (0, 2, 1.4)]))
+                           endpoint(elements, [(0, 1, 1.), (0, 2, 1.6)]))
     fragment = saved_fragment(endpoints)
     from mappa.mappa_core.core.symmetry.minimum import _Search
     monkeypatch.setattr(_Search, '_solve',
@@ -373,7 +373,7 @@ def test_weight_bag_certificate_respects_metal_and_ordinary_thresholds(monkeypat
     assert response.event_counts.owner.aggregate_bound(response) == response.event_counts.minimum == 1
     for images in ((0, 1, 2), (0, 2, 1)):
         actual = sum(abs(endpoints.reactant.wbo[a, b] - endpoints.product.wbo[images[a], images[b]])
-                     > (.3 if a == 0 or b == 0 else .5)
+                     > (.5 if a == 0 or b == 0 else .75)
                      for a in range(3) for b in range(a + 1, 3))
         assert actual == 1
         for atom in range(3):

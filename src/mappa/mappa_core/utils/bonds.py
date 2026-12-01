@@ -55,13 +55,14 @@ def is_fractional_bond_element(element):
 
 
 def bond_event_threshold(elements, i, j, *,
-                         default_threshold=0.5,
-                         fractional_bond_threshold=None):
+                         default_threshold=0.75,
+                         fractional_bond_threshold=0.5):
     """Pair-specific delta-WBO threshold for mechanism events.
 
-    The default threshold is used for ordinary two-centre covalent pairs. If a
-    fractional-bond threshold is supplied and either endpoint is a metal or a main-group
-    element that forms three-centre bonds, the supplied cutoff is used.
+    The default threshold is used for ordinary two-centre covalent pairs. If
+    either endpoint is a metal or a main-group element that forms three-centre
+    bonds, the separately configurable cutoff is used, unless it is disabled
+    with ``None``.
     """
     if elements is None or fractional_bond_threshold is None:
         return float(default_threshold)

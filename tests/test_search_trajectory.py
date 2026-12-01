@@ -114,12 +114,12 @@ def test_event_overlay_uses_decoder_thresholds_and_target_indexing():
     p[1, 3] = p[3, 1] = .6
     raw['reactant']['wbo'] = r.tolist()
     raw['product']['wbo'] = p[np.ix_(order, order)].tolist()
-    events = bond_events(raw, mapping, fractional_bond_tolerance=.3)
+    events = bond_events(raw, mapping, tolerance=.5, fractional_bond_tolerance=.3)
     assert {(e['kind'], tuple(e['r'])) for e in events} == {
         ('weakened', (0, 1)), ('broken', (0, 2)), ('formed', (1, 3))}
     assert all(e['p'] == [mapping[a] for a in e['r']] for e in events)
     uniform = bond_events(raw, mapping)
-    assert {tuple(e['r']) for e in uniform} == {(0, 1), (1, 3)}
+    assert uniform == []
     assert uniform == bond_events(raw, mapping, fractional_bond_tolerance=None)
 
 

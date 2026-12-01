@@ -375,7 +375,7 @@ class AAMSearchConfig:
     cut_floor: float = 0.2
     graph_floor: float = 0.2
     iso_tolerance: float = 1.0
-    event_threshold: float = 0.5
+    event_threshold: float = 0.75
     fractional_bond_event_threshold: float | None = 0.5
     seed_count: int = 1
     branch_limit: int = 100

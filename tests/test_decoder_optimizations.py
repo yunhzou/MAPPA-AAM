@@ -82,7 +82,7 @@ def test_sparse_scalar_validation_matches_dense_mapped_boundary_rule():
                 out=[]
                 for a,b in edges:
                     if a not in m and b not in m:continue
-                    tau = metal if metal is not None and any(is_fractional_bond_element(elements[i]) for i in (a,b)) else .5
+                    tau = metal if metal is not None and any(is_fractional_bond_element(elements[i]) for i in (a,b)) else .75
                     w=source[a,b]
                     if w <= tau:continue
                     mapped = a in m and b in m
@@ -132,7 +132,7 @@ def test_fragment_contributions_match_dense_events_for_all_small_partial_maps():
                             for a,b in combinations(range(ep.atom_count), 2):
                                 if a not in assignment and b not in assignment:
                                     continue
-                                tau = .3 if any(is_fractional_bond_element(ep.elements[i]) for i in (a,b)) else .5
+                                tau = .5 if any(is_fractional_bond_element(ep.elements[i]) for i in (a,b)) else .75
                                 opposite = other.wbo[assignment[a],assignment[b]] if a in assignment and b in assignment else 0.
                                 if ep.wbo[a,b] - opposite > tau:
                                     pairs.append((a,b))

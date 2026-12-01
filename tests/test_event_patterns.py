@@ -75,7 +75,8 @@ def test_sparse_and_dense_groups_and_event_partitions_agree():
                  for a in range(5) for b in range(a + 1, 5)]
         product = [(a, b, rng.choice((0., .1, .3, .7, 1., 1.4, 1.8))) for a, b, _ in edges]
         value = problem(elements, edges, product)
-        legacy, index = DeltaPatterns(raw_record(value)), SignedEventIndex(value)
+        legacy, index = DeltaPatterns(raw_record(value)), SignedEventIndex(
+            value, threshold=.5, fractional_bond_threshold=.3)
         dense_generators = [tuple(g[:5]) for g in pynauty.autgrp(legacy.base)[0]]
         dense_group = PermutationGroup([Permutation(g, size=5) for g in dense_generators] or [Permutation(list(range(5)))])
         sparse_group = PermutationGroup([Permutation(g, size=5) for g in index.source_generators] or [Permutation(list(range(5)))])
@@ -96,13 +97,14 @@ def test_equivalent_hydrogen_events_merge_but_signs_do_not():
     first, second = index.describe([0, 1, 2]), index.describe([0, 2, 1])
     assert first['events'] != second['events'] and first['id'] == second['id']
     value = problem('COO', [(0, 1, 1), (0, 2, 1.4)], [(0, 1, 1.4), (0, 2, 1.6)])
-    assert SignedEventIndex(value).describe([0, 1, 2])['id'] != SignedEventIndex(value).describe([0, 2, 1])['id']
+    index = SignedEventIndex(value, threshold=.5)
+    assert index.describe([0, 1, 2])['id'] != index.describe([0, 2, 1])['id']
 
 
 def test_window_retains_nonminimum_events_after_zero_event_seed():
     value = problem('COO', [(0, 1, 1), (0, 2, 1.4)], [(0, 1, 1.4), (0, 2, 1.6)])
     path = saved_path(value, (saved_fragment(value),))
-    index = SignedEventIndex(value)
+    index = SignedEventIndex(value, threshold=.5)
     result = extract_path_events(path, value, index, max_events=1)
     assert result['complete'], result
     assert {p['total'] for p in result['patterns']} == {0, 1}

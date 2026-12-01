@@ -166,7 +166,7 @@ def reaction_html(document):
 
 
 def aam_growth_html(aam, *, context=None, terminals=None, title=None,
-                    event_threshold=0.5, fractional_bond_event_threshold=0.5):
+                    event_threshold=0.75, fractional_bond_event_threshold=0.5):
     """Offline interactive growth replay directly from an AAMResult.
 
     ``context=None`` includes every saved sweep/seed context having terminals;

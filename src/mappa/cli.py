@@ -72,7 +72,7 @@ def _parser():
     parser.add_argument("--cut-floor", type=float, default=0.2)
     parser.add_argument("--graph-floor", type=float, default=0.2)
     parser.add_argument("--iso-tolerance", type=float, default=1.0)
-    parser.add_argument("--event-threshold", type=float, default=0.5)
+    parser.add_argument("--event-threshold", type=float, default=0.75)
     parser.add_argument("--fractional-bond-event-threshold", "--metal-event-threshold",
                         dest="fractional_bond_event_threshold", type=float, default=0.5)
     parser.add_argument("--seed-count", type=int, default=1)

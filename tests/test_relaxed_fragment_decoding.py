@@ -44,7 +44,7 @@ def choices(value):
                    source_permutation=source, target_permutation=target)
 
 
-def dense_events(endpoints, mapping, threshold=.5):
+def dense_events(endpoints, mapping, threshold=.75):
     """Literal pair classification, independent of response-table preparation."""
     source, target = endpoints.reactant.wbo, endpoints.product.wbo
     events = []
@@ -98,7 +98,7 @@ def test_global_placement_composes_local_choices_and_scores_original_boundaries(
     saved = FinalBranchCatalogue(endpoints).add_graph(path.graph)
     # Matching uses equivalent components; scoring can distinguish their WBOs.
     scoring = problem(endpoints.reactant.wbo,
-        weights(4, [(0, 1, 1.), (2, 3, 1.8), (1, 2, .7)]))
+        weights(4, [(0, 1, 1.), (2, 3, 1.8), (1, 2, .8)]))
     decoded = decode_events(saved, event_problem=scoring)
     assert len(decoded.inventory.fragments) == 1
     assert decoded.fragments[0].response.fragment.source_atoms == decoded.inventory.fragments[0].source_atoms

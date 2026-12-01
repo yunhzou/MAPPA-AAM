@@ -44,7 +44,7 @@ def swap(fragment):
     return dict(discovery=dict(zip(fragment.source_atoms, reversed(fragment.target_atoms))))
 
 
-def dense_counts(problem, mapping, threshold=.5, fractional_bond_threshold=.3):
+def dense_counts(problem, mapping, threshold=.75, fractional_bond_threshold=.5):
     result = []
     for ep, other, images in ((problem.reactant, problem.product, mapping),
                              (problem.product, problem.reactant, {p:r for r,p in mapping.items()})):
@@ -74,7 +74,7 @@ def test_neighbor_domains_and_boundary_filter_match_independent_dense_pairs():
                    for a in range(7) if rng.random() < .7}
         owners = [int(rng.integers(3)) if a in domains else -1 for a in range(7)]
         def threshold(a, b):
-            return .3 if any(is_fractional_bond_element(elements[i]) for i in (a, b)) else .5
+            return .5 if any(is_fractional_bond_element(elements[i]) for i in (a, b)) else .75
         expected = set()
         for a, b in combinations(range(7), 2):
             if a not in domains and b not in domains:
@@ -119,7 +119,7 @@ def test_batched_generator_checks_equal_dense_response_signatures():
         pair = sorted((elements[a],elements[b]))
         opposite = {0.} | {float(problem.reactant.wbo[i,j])
             for i in range(5) for j in range(i+1,5) if sorted((elements[i],elements[j])) == pair}
-        tau = .3 if 'Fe' in pair else .5
+        tau = .5 if 'Fe' in pair else .75
         return tuple(-1 if w-problem.product.wbo[a,b] < -tau else
                      1 if w-problem.product.wbo[a,b] > tau else 0 for w in sorted(opposite))
     expected = []
@@ -159,7 +159,7 @@ def test_count_batches_bound_pair_scratch(monkeypatch):
 
 
 
-def dense_categories(problem, mapping, threshold=.5, fractional_bond_threshold=.3):
+def dense_categories(problem, mapping, threshold=.75, fractional_bond_threshold=.5):
     """Independent scalar oracle, including original endpoint pair identities."""
     result = []
     r,p = problem.reactant,problem.product
@@ -188,7 +188,7 @@ def dense_categories(problem, mapping, threshold=.5, fractional_bond_threshold=.
     return sorted(result,key=repr)
 
 
-def model_events(problem, representative, mapping, partition, cuts=(), *, threshold=.5, fractional_bond_threshold=.3):
+def model_events(problem, representative, mapping, partition, cuts=(), *, threshold=.75, fractional_bond_threshold=.5):
     """Independent dense oracle: local physical events plus fixed boundary ledgers."""
     owners = {a: i for i, atoms in enumerate(partition) for a in atoms}
     target_owners = {p: owners[a] for a, p in representative.items()}
@@ -257,7 +257,7 @@ def check_contributions(interpreted, choices):
 
 def test_boundary_categorization_float_thresholds_and_metals():
     for elements in ('CCC',('Fe','C','C')):
-        tau = .3 if elements[0] == 'Fe' else .5
+        tau = .5 if elements[0] == 'Fe' else .75
         for weight in (tau,np.nextafter(tau,1.),.8,1.8):
             r = endpoint(elements,[(0,1,weight)])
             p = endpoint(elements,[(0,1,tau),(0,2,1.8)])

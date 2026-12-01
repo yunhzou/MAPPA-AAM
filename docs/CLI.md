@@ -25,7 +25,7 @@ Existing xTB caches can be supplied with `--reactant-cache` and `--product-cache
 Search settings are `--iso-tolerance`, `--seed-count`, `--branch-limit`,
 `--cut-floor`, `--graph-floor` and repeated `--anchor R:P`. Event settings are
 `--event-threshold` and `--fractional-bond-event-threshold` (the earlier name
-`--metal-event-threshold` is still accepted). Both default to 0.5.
+`--metal-event-threshold` is still accepted). The defaults are 0.75 for ordinary bonds and 0.5 for fractional-bond elements.
 
 ## Transition-state scoring
 

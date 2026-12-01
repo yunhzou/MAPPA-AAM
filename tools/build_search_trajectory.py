@@ -71,7 +71,7 @@ def main():
         selections=[selection for selection,_ in loaded]
         started=time.perf_counter()
         document=module.build_trajectory(selections,title=manifest.get('title'),key_atoms=manifest.get('key_atoms'),
-            watch_targets=manifest.get('watch_targets'),event_tolerance=manifest.get('event_tolerance',.5))
+            watch_targets=manifest.get('watch_targets'),event_tolerance=manifest.get('event_tolerance',.75))
         for run,(_,provenance) in zip(document['runs'],loaded):
             run['provenance']=provenance
         document['engine_source']=str(Path(mappa.__file__).parent)

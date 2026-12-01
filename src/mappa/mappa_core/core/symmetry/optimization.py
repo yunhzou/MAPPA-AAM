@@ -62,7 +62,7 @@ def _accumulate(total, part):
 
 
 def optimize_fragment(fragment, *, time_limit=5., event_problem=None,
-                      threshold=.5, fractional_bond_threshold=0.5, cache_entries=2048):
+                      threshold=0.75, fractional_bond_threshold=0.5, cache_entries=2048):
     """Improve one valid event witness under a single wall-clock search budget.
 
     Input is the saved Fragment; atom sets, constraints and candidate count are

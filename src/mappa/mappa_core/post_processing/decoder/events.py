@@ -27,7 +27,7 @@ class SignedEventIndex(BondResponseIndex):
     """
     schema = 'mappa.signed_events/v3'
 
-    def __init__(self, raw_problem, *, threshold=0.5, fractional_bond_threshold=0.5):
+    def __init__(self, raw_problem, *, threshold=0.75, fractional_bond_threshold=0.5):
         for value in (threshold, fractional_bond_threshold):
             if value is not None and (not math.isfinite(value) or value <= 0):
                 raise ValueError('event thresholds must be finite and positive')
@@ -797,17 +797,18 @@ class FragmentEventTables:
                     contribution_components=len(self.components))
 
 
-def classify_bonds(mapping, wbo_R, wbo_P, dwbo_threshold=0.5,
+def classify_bonds(mapping, wbo_R, wbo_P, dwbo_threshold=0.75,
                    elements_R=None, elements_P=None,
-                   fractional_bond_dwbo_threshold=None):
+                   fractional_bond_dwbo_threshold=0.5):
     """Bond classification by WBO change.
 
         broken iff (WBO_R - WBO_P) > pair_threshold
         formed iff (WBO_P - WBO_R) > pair_threshold
 
-    `pair_threshold` is normally `dwbo_threshold`.  If element lists and
-    `fractional_bond_dwbo_threshold` are supplied, any pair containing a metal or a
-    three-centre-bonding main-group element uses that threshold instead.
+    `pair_threshold` is normally `dwbo_threshold`.  With element lists, any pair
+    containing a metal or a three-centre-bonding main-group element uses
+    `fractional_bond_dwbo_threshold` instead. Pass `None` to use the ordinary
+    cutoff for all pairs.
     Since WBO is non-negative, requiring
     (wR - wP) > pair_threshold automatically implies wR > pair_threshold
     (wP >= 0), so a single

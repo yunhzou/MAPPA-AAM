@@ -494,7 +494,7 @@ def test_ordered_joint_placements_preserve_cut_and_unmatched_boundary_events():
     event_problem = AAMProblem(
         endpoint('CCCCCC', [(0, 2, 1.), (1, 3, 1.8), (0, 4, 1.)]),
         endpoint('CCCCCC', [(0, 2, 1.), (1, 3, 1.8), (2, 4, .9),
-                            (3, 5, 1.6), (4, 5, .7)]))
+                            (3, 5, 1.6), (4, 5, .8)]))
     decoded = decode_events(source, event_problem=event_problem, event_slack=1000)
     totals = []
     for fid, (first, second) in enumerate(orders):

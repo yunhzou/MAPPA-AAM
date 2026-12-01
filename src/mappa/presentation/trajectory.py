@@ -54,7 +54,7 @@ def replay(source, target, state, after, edge, context):
                     relation=fragment.to_record()) for fragment in isos], verified=True)
 
 
-def bond_events(raw, mapping, floor=.2, tolerance=.5, fractional_bond_tolerance=0.5):
+def bond_events(raw, mapping, floor=.2, tolerance=0.75, fractional_bond_tolerance=0.5):
     """Same signed-event thresholds as decoding; floor only labels the drawing."""
     r=np.array(raw['reactant']['wbo']);p=np.array(raw['product']['wbo'])
     broken,formed,_,_=classify_bonds(mapping,r,p,dwbo_threshold=tolerance,
@@ -167,7 +167,7 @@ def read_archive(path):
 
 
 def build_trajectory(selections, *, title=None, key_atoms=None, watch_targets=None,
-                     event_tolerance=.5, fractional_bond_event_tolerance=0.5):
+                     event_tolerance=0.75, fractional_bond_event_tolerance=0.5):
     """Capture selected contexts from compatible archives of the same endpoints.
 
     Each selection specifies either an in-memory ``aam`` or an ``archive``,

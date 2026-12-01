@@ -108,7 +108,7 @@ def test_starting_bound_matches_exhaustive_injective_fixed_bond_cost(seed):
     domains = [(i,) if rng.random() < .4 else tuple(j for j in range(5)
         if elements[i] == elements[j] and (i == j or rng.random() < .7)) for i in range(5)]
     fixed = {i for i, values in enumerate(domains) if len(values) == 1}
-    expected = min(sum(abs(left[i, j]-right[image[i], image[j]]) > .5
+    expected = min(sum(abs(left[i, j]-right[image[i], image[j]]) > .75
                        for i in range(5) for j in range(i+1, 5) if i in fixed or j in fixed)
         for image in permutations(range(5)) if all(image[i] in domains[i] for i in range(5)))
     search = _StartingMappings(value, objective, time.perf_counter()+5., 100, SymmetryWork())
@@ -196,7 +196,7 @@ def test_incidence_bound_obeys_the_existing_fragment_deadline():
         FragmentObjective(triangle()).incidence_lower_bound(0.)
 
 
-@pytest.mark.parametrize('difference,expected', [(.5, 0), (np.nextafter(.5, 1.), 1)])
+@pytest.mark.parametrize('difference,expected', [(.75, 0), (np.nextafter(.75, 1.), 1)])
 def test_weight_bound_uses_strict_threshold_and_subthreshold_contacts(difference, expected):
     source, target = weights(2, []), weights(2, [(0, 1, difference)])
     value = fragment(source, target, (), (0, 1))
@@ -243,7 +243,7 @@ def test_prepared_response_shares_original_weights_and_uniform_threshold():
     assert response.source is value.source_symmetry.weights
     assert response.target is response.source
     assert response.thresholds.base.nbytes == 8
-    assert np.all(response.thresholds == .5)
+    assert np.all(response.thresholds == .75)
     restored = FragmentSymmetryEvents.from_record(value, response.to_record(), event_problem=original)
     assert restored.source is response.source and restored.target is response.target
     assert restored.thresholds.base.nbytes == 8
@@ -344,5 +344,5 @@ def test_pair_weight_lower_bound_matches_independent_pair_assignment_oracle(seed
     left, right = rng.choice([0., .2, .5, .8, 1., 1.6, 2.], size=(2, 3))
     value = fragment(weights(3, [(*pair, w) for pair, w in zip(pairs, left)]),
                      weights(3, [(*pair, w) for pair, w in zip(pairs, right)]), (), range(3))
-    expected = min(sum(abs(a - b) > .5 for a, b in zip(left, perm)) for perm in permutations(right))
+    expected = min(sum(abs(a - b) > .75 for a, b in zip(left, perm)) for perm in permutations(right))
     assert FragmentObjective(value).lower_bound() == expected

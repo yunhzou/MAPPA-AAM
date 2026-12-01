@@ -24,7 +24,7 @@ def endpoint(elements, edges):
     return MolecularEndpoint(tuple(elements), np.zeros((len(elements), 3)), matrix)
 
 
-def oracle(problem, mapping, threshold=.5):
+def oracle(problem, mapping, threshold=.75):
     inverse = {b: a for a, b in mapping.items()}
     result = []
     for source, target, correspondences in [(problem.reactant, problem.product, mapping),
