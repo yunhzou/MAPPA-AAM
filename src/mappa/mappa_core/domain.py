@@ -376,7 +376,7 @@ class AAMSearchConfig:
     graph_floor: float = 0.2
     iso_tolerance: float = 1.0
     event_threshold: float = 0.5
-    fractional_bond_event_threshold: float | None = 0.3
+    fractional_bond_event_threshold: float | None = 0.5
     seed_count: int = 1
     branch_limit: int = 100
     task_chunksize: int = 1

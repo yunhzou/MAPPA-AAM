@@ -46,7 +46,7 @@ def is_metal_element(element):
 
 
 def is_fractional_bond_element(element):
-    """Return True for elements treated with the lower WBO-event cutoff.
+    """Return True for elements treated with a separately configurable WBO-event cutoff.
 
     These are metals and the main-group elements that form three-centre
     bonds, where a single link carries a bond order near one half.
@@ -61,7 +61,7 @@ def bond_event_threshold(elements, i, j, *,
 
     The default threshold is used for ordinary two-centre covalent pairs. If a
     fractional-bond threshold is supplied and either endpoint is a metal or a main-group
-    element that forms three-centre bonds, the lower cutoff is used.
+    element that forms three-centre bonds, the supplied cutoff is used.
     """
     if elements is None or fractional_bond_threshold is None:
         return float(default_threshold)

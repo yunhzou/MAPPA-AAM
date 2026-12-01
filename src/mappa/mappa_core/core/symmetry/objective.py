@@ -8,7 +8,7 @@ from mappa.mappa_core.utils.bonds import is_fractional_bond_element
 
 
 class FragmentObjective:
-    def __init__(self, fragment, event_problem=None, threshold=.5, fractional_bond_threshold=.3):
+    def __init__(self, fragment, event_problem=None, threshold=.5, fractional_bond_threshold=0.5):
         source, target = fragment.source_symmetry, fragment.target_symmetry
         if event_problem is None:
             self.source, self.target = source.weights, target.weights

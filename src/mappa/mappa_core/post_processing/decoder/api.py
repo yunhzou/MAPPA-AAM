@@ -6,7 +6,7 @@ from .fragments import FragmentInventory, FragmentDecoder
 from ..final_branches import FinalBranchCatalogue
 
 
-def decode_events(aam, config=None, *, threshold=.5, fractional_bond_threshold=.3,
+def decode_events(aam, config=None, *, threshold=.5, fractional_bond_threshold=0.5,
                   event_slack=6, fragment_seconds=5., event_problem=None):
     """Prepare the independent-fragment event model and its minimum+n window.
 

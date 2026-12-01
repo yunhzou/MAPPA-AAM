@@ -20,7 +20,7 @@ from mappa.mappa_core.core.matching.policy import BondTolerance
 @dataclass(frozen=True)
 class RefinementConfig:
     threshold: float = 0.5
-    fractional_bond_threshold: float | None = 0.3
+    fractional_bond_threshold: float | None = 0.5
     max_events: int | None = None
     branch_limit: int = 100
     random_seed: int = 42
@@ -159,7 +159,7 @@ class FragmentConversion:
                 and all(item.complete for item in self.rematches))
 
 
-def convert_fragments(aam, *, threshold=.5, fractional_bond_threshold=.3,
+def convert_fragments(aam, *, threshold=.5, fractional_bond_threshold=0.5,
                       branch_limit=100, random_seed=42):
     """Rematch each distinct saved pair/anchor context with the existing matcher.
 

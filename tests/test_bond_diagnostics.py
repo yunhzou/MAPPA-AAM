@@ -43,7 +43,7 @@ def test_mapping_disagreement_is_explicit():
     assert not endpoint_bond_changes(*args)['core_assignment_agrees_with_atom_identity']
 
 
-def test_metal_pairs_use_existing_lower_threshold():
+def test_metal_pairs_can_use_an_explicit_lower_threshold():
     args=fixture((0,1,2))
     r=args[0].problem.reactant; t=args[2].molecule
     elements=('Au','C','C')
@@ -51,5 +51,8 @@ def test_metal_pairs_use_existing_lower_threshold():
     tw=t.wbo.copy();tw[0,2]=tw[2,0]=.35
     args[0].problem.reactant=args[0].problem.product=r2
     args[2].molecule=MolecularEndpoint(elements,t.coordinates,tw)
+    default_changes=endpoint_bond_changes(*args)['reactant_to_ts']
+    assert not any(c['reactant_atoms']==[0,2] for c in default_changes)
+    args[0].config=AAMSearchConfig(fractional_bond_event_threshold=.3)
     changes=endpoint_bond_changes(*args)['reactant_to_ts']
     assert any(c['reactant_atoms']==[0,2] and c['threshold']==.3 for c in changes)

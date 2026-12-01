@@ -224,11 +224,11 @@ def test_original_event_problem_retains_sparse_indices_and_metal_threshold():
         MolecularEndpoint(source_elements, np.zeros((4, 3)), weights(4, [(1, 3, .8)])),
         MolecularEndpoint(target_elements, np.zeros((4, 3)), weights(4, [(0, 2, 1.2)])))
     assert optimize_fragment(value).event_count == 0
-    answer = optimize_fragment(value, event_problem=original)
+    answer = optimize_fragment(value, event_problem=original, fractional_bond_threshold=.3)
     assert answer.complete and answer.event_count == answer.lower_bound == 1
     assert answer.witness == ((1, 2), (3, 0))
-    assert FragmentObjective(value, original).count((1, 0)) == 1
-    assert optimize_fragment(value, event_problem=original, fractional_bond_threshold=.5).event_count == 0
+    assert FragmentObjective(value, original, fractional_bond_threshold=.3).count((1, 0)) == 1
+    assert optimize_fragment(value, event_problem=original).event_count == 0
 
 
 def test_prepared_response_shares_original_weights_and_uniform_threshold():

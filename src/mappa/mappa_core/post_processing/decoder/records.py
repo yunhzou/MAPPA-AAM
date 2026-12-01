@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 @dataclass(frozen=True)
 class EventDecodeConfig:
     threshold: float = 0.5
-    fractional_bond_threshold: float | None = 0.3
+    fractional_bond_threshold: float | None = 0.5
     event_slack: int = 6
     fragment_seconds: float = 5.
 

@@ -74,7 +74,7 @@ def _parser():
     parser.add_argument("--iso-tolerance", type=float, default=1.0)
     parser.add_argument("--event-threshold", type=float, default=0.5)
     parser.add_argument("--fractional-bond-event-threshold", "--metal-event-threshold",
-                        dest="fractional_bond_event_threshold", type=float, default=0.3)
+                        dest="fractional_bond_event_threshold", type=float, default=0.5)
     parser.add_argument("--seed-count", type=int, default=1)
     parser.add_argument("--branch-limit", type=int, default=100)
     parser.add_argument("--anchor", action="append", default=[], metavar="R:P")

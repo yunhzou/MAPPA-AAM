@@ -27,7 +27,7 @@ class SignedEventIndex(BondResponseIndex):
     """
     schema = 'mappa.signed_events/v3'
 
-    def __init__(self, raw_problem, *, threshold=0.5, fractional_bond_threshold=0.3):
+    def __init__(self, raw_problem, *, threshold=0.5, fractional_bond_threshold=0.5):
         for value in (threshold, fractional_bond_threshold):
             if value is not None and (not math.isfinite(value) or value <= 0):
                 raise ValueError('event thresholds must be finite and positive')

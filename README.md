@@ -84,9 +84,10 @@ cuts, or `seed_count` for more growth orders. Search and decoding remain
 separate, so changing event settings does not require repeating matching.
 
 This example selects discovery tolerance 2 and event slack 5; their defaults
-are 1 and 6. Event counting uses empirical bond-order change thresholds of 0.5
-for ordinary two-centre bonds and 0.3 for bonds to metals or to main-group
-elements that form three-centre bonds (B, and the p-block from Si onward).
+are 1 and 6. Event counting uses a default absolute bond-order change threshold of 0.5
+for both ordinary two-centre bonds and bonds to metals or main-group
+elements that form three-centre bonds. You can still set a separate threshold
+for the latter group.
 
 Where to go next:
 

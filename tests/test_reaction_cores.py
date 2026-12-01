@@ -100,7 +100,7 @@ def test_original_weights_and_metal_thresholds_define_the_reaction_core():
     base = endpoint(('Fe', 'C', 'O'), [(0, 1, 1.), (1, 2, 3.)])
     target = endpoint(('Fe', 'C', 'O'), [(0, 1, 1.4), (1, 2, 1.)])
     decoded = decode_events(saved(binary, binary, dict(enumerate(range(3))), fragments=()),
-                            event_problem=AAMProblem(base, target))
+                            event_problem=AAMProblem(base, target), fractional_bond_threshold=0.3)
     core, = extract_reaction_cores(decoded)
     assert core.decreased_bonds == ((1, 2),)  # triple to single: weakening
     assert core.increased_bonds == ((0, 1),)  # 0.4 exceeds the metal threshold

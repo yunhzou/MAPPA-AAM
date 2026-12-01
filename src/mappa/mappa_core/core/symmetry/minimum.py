@@ -75,7 +75,7 @@ class FragmentSymmetryEvents:
     orbit. They do not exhaust the Fragment's other discovery alternatives.
     """
 
-    def __init__(self, fragment, *, event_problem=None, threshold=.5, fractional_bond_threshold=.3,
+    def __init__(self, fragment, *, event_problem=None, threshold=.5, fractional_bond_threshold=0.5,
                  deadline=None, objective=None):
         started = perf_counter()
         self.deadline = deadline
@@ -145,7 +145,7 @@ class FragmentSymmetryEvents:
             pair_orbit_states=self.pair_orbit_states)
 
     @classmethod
-    def from_record(cls, fragment, record, *, event_problem=None, threshold=.5, fractional_bond_threshold=.3):
+    def from_record(cls, fragment, record, *, event_problem=None, threshold=.5, fractional_bond_threshold=0.5):
         if record['schema'] != 'mappa.fragment_events/1':
             raise ValueError('unsupported fragment event response')
         result = cls.__new__(cls)
@@ -462,7 +462,7 @@ class _Search:
 
 
 def fragment_symmetry_minimum(fragment, *, event_problem=None, threshold=.5,
-                              fractional_bond_threshold=.3, max_nodes=10000, cache_entries=2048):
+                              fractional_bond_threshold=0.5, max_nodes=10000, cache_entries=2048):
     """Return one minimum-event witness in the actual Fragment's saved orbit.
 
     ``complete`` certifies this orbit only. The original Fragment retains its
